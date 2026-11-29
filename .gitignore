@@ -66,5 +66,23 @@ scripts/*.tmp
 *PLAN*.md
 *IMPLEMENTATION*.md
 *ROADMAP*.md
-docs/PLAN-*.md
+
+# Local-only docs, runbooks, and agent memory. Kept on disk, never published.
+/docs/
+/AGENTS.md
+/admin/AGENTS.md
+/PLAY_STORE_PUBLISHING.md
+/PRIVACY.md
+/VPS_DEPLOYMENT.md
+/.claude/
+
+# Ad-hoc maintenance scripts. Only scripts/ci/* ships with the repo.
+/scripts/audit-deps.cjs
+/scripts/test-phase5.cjs
+/scripts/test-phase7-discovery.cjs
+/scripts/update-server-ads.cjs
+/scripts/verify-manifest-merger.cjs
+
+# Duplicate of public/app-ads.txt kept at the repository root
+/app-ads.txt
 

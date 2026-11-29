@@ -183,8 +183,9 @@ the missing variable names instead of the login form.
 ## Deploy
 
 The production path is Docker Compose + Caddy on a VPS, with automatic HTTPS.
-The complete guide, including Atlas, DNS, backups, upgrades, and rollback, is in
-[`../VPS_DEPLOYMENT.md`](../VPS_DEPLOYMENT.md).
+Caddy terminates plain HTTP behind the host's TLS proxy, serves `/privacy.html`
+and `/app-ads.txt` from `admin/public/`, and signs every write with the session
+cookie described above.
 
 Quick version on the VPS:
 
