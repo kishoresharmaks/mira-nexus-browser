@@ -14,7 +14,7 @@ on:
         required: false
         type: string
       version_code:
-        description: 'Android versionCode (defaults to the workflow run number)'
+        description: 'Android versionCode (defaults to android.versionCode in app.json)'
         required: false
         type: string
       catalog_url:
@@ -106,7 +106,13 @@ jobs:
           if [ -z "$VERSION" ]; then
             VERSION="$(node -p "require('./package.json').version")"
           fi
-          CODE="${INPUT_VERSION_CODE:-$GITHUB_RUN_NUMBER}"
+          CODE="${INPUT_VERSION_CODE:-}"
+          if [ -z "$CODE" ]; then
+            # app.json owns the monotonic versionCode. The workflow run number
+            # restarts low on a fresh repository and Play rejects a code that is
+            # not higher than the last upload.
+            CODE="$(node -p "require('./app.json').expo.android.versionCode")"
+          fi
 
           node scripts/ci/apply-version.mjs --version "$VERSION" --code "$CODE"
 

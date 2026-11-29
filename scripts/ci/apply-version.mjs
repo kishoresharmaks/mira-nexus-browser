@@ -4,7 +4,8 @@
  *
  * The tag or workflow input is the source of truth for a CI build; nothing is
  * committed back to the repository. Android's versionCode must be a monotonically
- * increasing integer, so CI uses the workflow run number by default.
+ * increasing integer, so the workflow passes the value tracked in app.json unless
+ * an operator overrides it.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
