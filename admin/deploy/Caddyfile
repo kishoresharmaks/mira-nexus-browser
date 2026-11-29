@@ -15,8 +15,24 @@
 		-Server
 	}
 
+	# The app links to extensionless URLs. Redirect them to the static files so
+	# Settings → Privacy Policy and Settings → Terms of Service both resolve.
+	handle /privacy {
+		redir /privacy.html 308
+	}
+
+	handle /terms {
+		redir /terms.html 308
+	}
+
 	# Serve the public privacy policy as a static file so Play Console can reach it.
 	handle /privacy.html {
+		root * /usr/share/caddy/public
+		file_server
+	}
+
+	# Terms of Service, linked from in-app Settings.
+	handle /terms.html {
 		root * /usr/share/caddy/public
 		file_server
 	}
